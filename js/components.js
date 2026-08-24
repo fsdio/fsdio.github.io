@@ -265,27 +265,31 @@ export function renderAbout() {
     </article>
   `).join('');
   
-  const openSourceContributionsHtml = DATA.openSourceContributions.map(contrib => `
-    <article class="contribution-card">
-      <header class="contribution-card__header">
-        <h3 class="contribution-card__title">${contrib.title}</h3>
-        <span class="contribution-card__type">${contrib.contributionType}</span>
-      </header>
-      <p class="contribution-card__desc">${contrib.description}</p>
-      <div class="contribution-card__meta">
-        <div class="contribution-card__technologies">${contrib.technologies.map(renderTechBadge).join('')}</div>
-      </div>
-      <div class="contribution-card__notable">
-        <h4 class="contribution-card__notable-title">${t('about.notableContributions')}</h4>
-        <ul class="contribution-card__notable-list">
-          ${contrib.notableContributions.map(nc => `<li>${nc}</li>`).join('')}
-        </ul>
-      </div>
-      <footer class="contribution-card__footer">
-        <a href="${contrib.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${contrib.title}</a>
-      </footer>
-    </article>
-  `).join('');
+const openSourceContributionsHtml = DATA.openSourceContributions.map(contrib => `
+     <article class="contribution-card">
+       <header class="contribution-card__header">
+         <h3 class="contribution-card__title">${contrib.title}</h3>
+         <span class="contribution-card__type">${contrib.contributionType}</span>
+       </header>
+       
+       <p class="contribution-card__desc">${contrib.description}</p>
+       
+       <div class="contribution-card__meta">
+         <div class="contribution-card__technologies">${contrib.technologies.map(renderTechBadge).join('')}</div>
+       </div>
+       
+       <div class="contribution-card__notable">
+         <h4 class="contribution-card__notable-title">${t('about.notableContributions')}</h4>
+         <ul class="contribution-card__notable-list">
+           ${contrib.notableContributions.map(nc => `<li>${nc}</li>`).join('')}
+         </ul>
+       </div>
+       
+       <footer class="contribution-card__footer">
+         <a href="${contrib.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${contrib.title}</a>
+       </footer>
+     </article>
+   `).join('');
 
   return `
     <section class="about">
