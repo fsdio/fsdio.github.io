@@ -248,6 +248,34 @@ export function renderAbout() {
   const p = DATA.profile;
   const expBadges = ['Java', 'Backend Engineering', 'REST API', 'SOAP', 'LDAP', 'PostgreSQL', 'Docker', 'CI/CD', 'Enterprise Integration'].map(renderTechBadge).join('');
   const exploreBadges = ['Spring Boot', 'Svelte', 'Event-driven architecture', 'Observability', 'Cloud-native deployment'].map(renderTechBadge).join('');
+  
+  const personalReposHtml = DATA.personalRepos.map(repo => `
+    <article class="repo-card">
+      <header class="repo-card__header">
+        <h3 class="repo-card__title">${repo.title}</h3>
+        ${renderStatusBadge(repo.status)}
+      </header>
+      <p class="repo-card__desc">${repo.description}</p>
+      <div class="repo-card__meta">
+        <div class="repo-card__techs">${repo.technologies.map(renderTechBadge).join('')}</div>
+      </div>
+      <footer class="repo-card__footer">
+        <a href="${repo.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${t('project.github') || 'GitHub'}</a>
+      </footer>
+    </article>
+  `).join('');
+  
+  const contributorsHtml = DATA.contributors.map(contrib => `
+    <article class="contributor-card">
+      <img src="${contrib.avatar}" alt="${contrib.name}" class="contributor-card__avatar" width="48" height="48">
+      <div class="contributor-card__info">
+        <h3 class="contributor-card__name">${contrib.name}</h3>
+        <p class="contributor-card__role">${contrib.role}</p>
+        <a href="${contrib.github}" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+  `).join('');
+
   return `
     <section class="about">
       <h2 class="about__title">${t('about.title')}</h2>
@@ -261,6 +289,16 @@ export function renderAbout() {
       <div class="about__section">
         <h3 class="about__section-title">${t('about.exploring')}</h3>
         <div class="about__badges">${exploreBadges}</div>
+      </div>
+      
+      <div class="about__section">
+        <h3 class="about__section-title">${t('about.personalRepos')}</h3>
+        <div class="repos-grid">${personalReposHtml}</div>
+      </div>
+      
+      <div class="about__section">
+        <h3 class="about__section-title">${t('about.contributors')}</h3>
+        <div class="contributors-list">${contributorsHtml}</div>
       </div>
       
       <div class="about__links">

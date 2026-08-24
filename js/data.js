@@ -129,6 +129,32 @@ const DATA = {
   ],
   learningLog: [
     // { date: "2026-08-20", title: "Started Spring Boot Roadmap", description: "Created the initial Spring Boot learning environment and roadmap.", tags: ["springboot", "learning"] },
+  ],
+  personalRepos: [
+    {
+      id: "personal-blog",
+      title: "Personal Blog",
+      description: "Static site generator built with SvelteKit for personal writing and knowledge sharing.",
+      technologies: ["SvelteKit", "TypeScript", "TailwindCSS", "MDsveX"],
+      githubUrl: "https://github.com/fsdio/personal-blog",
+      status: "completed"
+    },
+    {
+      id: "utility-belt",
+      title: "Utility Belt",
+      description: "Collection of reusable utility functions and helpers for Java/Spring projects.",
+      technologies: ["Java", "Spring Boot", "Maven"],
+      githubUrl: "https://github.com/fsdio/utility-belt",
+      status: "in-progress"
+    }
+  ],
+  contributors: [
+    {
+      name: "Rahmat Sunjani",
+      role: "Maintainer",
+      github: "https://github.com/fsdio",
+      avatar: "https://github.com/fsdio.png"
+    }
   ]
 };
 

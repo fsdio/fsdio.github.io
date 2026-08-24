@@ -602,6 +602,120 @@ ul {
   gap: var(--space-sm);
 }
 
+/* === REPOSITORY CARDS (About page) === */
+.repos-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .repos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+.repo-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+
+.repo-card:hover {
+  border-color: var(--color-primary);
+}
+
+.repo-card__header {
+  padding: var(--space-md);
+  border-bottom: 1px solid #999999;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.repo-card__title {
+  margin-bottom: 0;
+  color: var(--color-text);
+}
+
+.repo-card__desc {
+  padding: var(--space-md) var(--space-md) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  flex: 1;
+  margin-top: var(--space-sm);
+}
+
+.repo-card__meta {
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+.repo-card__techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.repo-card__footer {
+  padding: var(--space-md);
+  border-top: 1px solid #999999;
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* === CONTRIBUTORS (About page) === */
+.contributors-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contributor-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 0;
+  transition: border-color 0.2s;
+}
+
+.contributor-card:hover {
+  border-color: var(--color-primary);
+}
+
+.contributor-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  object-fit: cover;
+}
+
+.contributor-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.contributor-card__name {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+}
+
+.contributor-card__role {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 /* === PROJECTS GRID === */
 .projects-grid {
   display: grid;

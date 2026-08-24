@@ -9,7 +9,7 @@ const I18N = {
     roadmap: { title: "ROADMAP", subtitle: "My learning journey organized by technology.", springBoot: "Spring Boot", svelte: "Svelte", status: { completed: "Completed", inProgress: "In Progress", planned: "Planned" } },
     project: { title: "PROJECTS", subtitle: "Real implementations from my learning journey.", technologies: "Technologies", concepts: "Concepts" },
     learning: { title: "LEARNING LOG", subtitle: "Chronological engineering journal." },
-    about: { title: "ABOUT", experience: "Experience / Focus", exploring: "Currently Exploring", philosophy: "I don't want to just know how to use a framework. I want to understand why it works." },
+    about: { title: "ABOUT", experience: "Experience / Focus", exploring: "Currently Exploring", personalRepos: "Personal Repositories", contributors: "Contributors", philosophy: "I don't want to just know how to use a framework. I want to understand why it works." },
     footer: { copyright: "Rahmat Sunjani" },
     status: { completed: "Completed", inProgress: "In Progress", planned: "Planned" },
     lang: { en: "English", id: "Indonesian" }
@@ -24,7 +24,7 @@ const I18N = {
     roadmap: { title: "ROADMAP", subtitle: "Perjalanan belajar saya yang diorganisir berdasarkan teknologi.", springBoot: "Spring Boot", svelte: "Svelte", status: { completed: "Selesai", inProgress: "Sedang Berlangsung", planned: "Direncanakan" } },
     project: { title: "PROYEK", subtitle: "Implementasi nyata dari perjalanan belajar saya.", technologies: "Teknologi", concepts: "Konsep" },
     learning: { title: "CATATAN BELAJAR", subtitle: "Jurnal rekayasa kronologis." },
-    about: { title: "TENTANG", experience: "Pengalaman / Fokus", exploring: "Sedang Dieksplorasi", philosophy: "Saya tidak hanya ingin tahu cara menggunakan framework. Saya ingin memahami mengapa ia bekerja." },
+    about: { title: "TENTANG", experience: "Pengalaman / Fokus", exploring: "Sedang Dieksplorasi", personalRepos: "Repositori Pribadi", contributors: "Kontributor", philosophy: "Saya tidak hanya ingin tahu cara menggunakan framework. Saya ingin memahami mengapa ia bekerja." },
     footer: { copyright: "Rahmat Sunjani" },
     status: { completed: "Selesai", inProgress: "Sedang Berlangsung", planned: "Direncanakan" },
     lang: { en: "English", id: "Indonesia" }
