@@ -332,6 +332,13 @@ ul {
 }
 
 /* === TECH FOCUS === */
+.tech-focus {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 0;
+  padding: var(--space-lg) var(--space-md);
+}
+
 .tech-focus__title {
   color: var(--color-primary);
   margin-bottom: var(--space-md);

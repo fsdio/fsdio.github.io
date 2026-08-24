@@ -249,21 +249,20 @@ export function renderAbout() {
   const expBadges = ['Java', 'Backend Engineering', 'REST API', 'SOAP', 'LDAP', 'PostgreSQL', 'Docker', 'CI/CD', 'Enterprise Integration'].map(renderTechBadge).join('');
   const exploreBadges = ['Spring Boot', 'Svelte', 'Event-driven architecture', 'Observability', 'Cloud-native deployment'].map(renderTechBadge).join('');
   
-  const personalReposHtml = DATA.personalRepos.map(repo => `
-    <article class="repo-card">
-      <header class="repo-card__header">
-        <h3 class="repo-card__title">${repo.title}</h3>
-        ${renderStatusBadge(repo.status)}
-      </header>
-      <p class="repo-card__desc">${repo.description}</p>
-      <div class="repo-card__meta">
-        <div class="repo-card__techs">${repo.technologies.map(renderTechBadge).join('')}</div>
-      </div>
-      <footer class="repo-card__footer">
-        <a href="${repo.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${t('project.github') || 'GitHub'}</a>
-      </footer>
-    </article>
-  `).join('');
+const personalReposHtml = DATA.personalRepos.map(repo => `
+     <article class="contribution-card">
+       <header class="contribution-card__header">
+         <h3 class="contribution-card__title">${repo.title}</h3>
+       </header>
+       <p class="contribution-card__desc">${repo.description}</p>
+       <div class="contribution-card__meta">
+         <div class="contribution-card__technologies">${repo.technologies.map(renderTechBadge).join('')}</div>
+       </div>
+       <footer class="contribution-card__footer">
+         <a href="${repo.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${repo.title}</a>
+       </footer>
+     </article>
+   `).join('');
   
 const openSourceContributionsHtml = DATA.openSourceContributions.map(contrib => `
      <article class="contribution-card">
