@@ -716,6 +716,106 @@ ul {
   font-size: var(--font-size-sm);
 }
 
+/* === CONTRIBUTION CARDS (About page - Open Source) === */
+.contributions-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .contributions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+.contribution-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+
+.contribution-card:hover {
+  border-color: var(--color-primary);
+}
+
+.contribution-card__header {
+  padding: var(--space-md);
+  border-bottom: 1px solid #999999;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.contribution-card__title {
+  margin-bottom: 0;
+  color: var(--color-text);
+}
+
+.contribution-card__type {
+  background: #e0e0e0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.contribution-card__desc {
+  padding: var(--space-md) var(--space-md) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  flex: 1;
+  margin-top: var(--space-sm);
+}
+
+.contribution-card__meta {
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+.contribution-card__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.contribution-card__notable {
+  margin-top: var(--space-sm);
+}
+
+.contribution-card__notable-title {
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.contribution-card__notable-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contribution-card__notable-list li {
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.contribution-card__notable-list li:last-child {
+  border-bottom: none;
+}
+
+.contribution-card__footer {
+  padding: var(--space-md);
+  border-top: 1px solid #999999;
+  display: flex;
+  gap: var(--space-sm);
+}
+
 /* === PROJECTS GRID === */
 .projects-grid {
   display: grid;

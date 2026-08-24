@@ -10,7 +10,7 @@ const DATA = {
       started: "August 2026"
     },
     techStack: ["Java", "Spring Boot", "Jooby", "Svelte", "PostgreSQL", "REST", "SOAP", "LDAP", "Docker", "CI/CD", "Zimbra"],
-    links: { github: "https://github.com/fsdio", linkedin: "https://www.linkedin.com/in/rahsun" },
+    links: { githubUrl: "https://github.com/fsdio", linkedin: "https://www.linkedin.com/in/rahsun" },
     philosophy: "I don't want to just know how to use a framework. I want to understand why it works."
   },
   roadmap: {
@@ -146,16 +146,28 @@ const DATA = {
       technologies: ["Java", "Spring Boot", "Maven"],
       githubUrl: "https://github.com/fsdio/utility-belt",
       status: "in-progress"
+}
+   ],
+   openSourceContributions: [
+    {
+      id: "spring-boot-contrib",
+      title: "spring-projects/spring-boot",
+      description: "Contributed to Spring Boot framework with bug fixes and improvements in transaction management and data access layers.",
+      technologies: ["Java", "Spring Boot", "Maven"],
+      githubUrl: "https://github.com/spring-projects/spring-boot",
+      contributionType: "Code Contributions",
+      notableContributions: ["Fixed transaction propagation issue in JPA repositories", "Improved Hibernate integration documentation"]
+    },
+    {
+      id: "eclipse-ee4j-jpa",
+      title: "eclipse-ee4j/jpa-api",
+      description: "Contributed to Jakarta Persistence API specification with clarifications on entity lifecycle callbacks.",
+      technologies: ["Java", "Jakarta Persistence"],
+      githubUrl: "https://github.com/eclipse-ee4j/jpa-api",
+      contributionType: "Documentation",
+      notableContributions: ["Added examples for @PreRemove lifecycle callback", "Clarified cascade type semantics in documentation"]
     }
   ],
-  contributors: [
-    {
-      name: "Rahmat Sunjani",
-      role: "Maintainer",
-      github: "https://github.com/fsdio",
-      avatar: "https://github.com/fsdio.png"
-    }
-  ]
 };
 
 export default DATA;

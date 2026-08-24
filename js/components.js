@@ -265,14 +265,25 @@ export function renderAbout() {
     </article>
   `).join('');
   
-  const contributorsHtml = DATA.contributors.map(contrib => `
-    <article class="contributor-card">
-      <img src="${contrib.avatar}" alt="${contrib.name}" class="contributor-card__avatar" width="48" height="48">
-      <div class="contributor-card__info">
-        <h3 class="contributor-card__name">${contrib.name}</h3>
-        <p class="contributor-card__role">${contrib.role}</p>
-        <a href="${contrib.github}" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
+  const openSourceContributionsHtml = DATA.openSourceContributions.map(contrib => `
+    <article class="contribution-card">
+      <header class="contribution-card__header">
+        <h3 class="contribution-card__title">${contrib.title}</h3>
+        <span class="contribution-card__type">${contrib.contributionType}</span>
+      </header>
+      <p class="contribution-card__desc">${contrib.description}</p>
+      <div class="contribution-card__meta">
+        <div class="contribution-card__technologies">${contrib.technologies.map(renderTechBadge).join('')}</div>
       </div>
+      <div class="contribution-card__notable">
+        <h4 class="contribution-card__notable-title">${t('about.notableContributions')}</h4>
+        <ul class="contribution-card__notable-list">
+          ${contrib.notableContributions.map(nc => `<li>${nc}</li>`).join('')}
+        </ul>
+      </div>
+      <footer class="contribution-card__footer">
+        <a href="${contrib.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${t('project.github') || 'GitHub'}</a>
+      </footer>
     </article>
   `).join('');
 
@@ -296,13 +307,13 @@ export function renderAbout() {
         <div class="repos-grid">${personalReposHtml}</div>
       </div>
       
-      <div class="about__section">
-        <h3 class="about__section-title">${t('about.contributors')}</h3>
-        <div class="contributors-list">${contributorsHtml}</div>
-      </div>
+<div class="about__section">
+  <h3 class="about__section-title">${t('about.contributors')}</h3>
+  <div class="contributions-grid">${openSourceContributionsHtml}</div>
+</div>
       
       <div class="about__links">
-        <a href="${p.links.github}" class="btn btn--primary" target="_blank" rel="noopener">GitHub</a>
+        <a href="${p.links.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">GitHub</a>
         <a href="${p.links.linkedin}" class="btn btn--secondary" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#" class="btn btn--ghost">CV</a>
       </div>
