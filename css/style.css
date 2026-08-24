@@ -803,6 +803,7 @@ ul {
 .contribution-card__notable-list li {
   padding: var(--space-sm) var(--space-xs);
   border-bottom: 1px solid #eeeeee;
+  text-align: left;
 }
 
 .contribution-card__notable-list li:last-child {
