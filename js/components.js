@@ -282,7 +282,7 @@ export function renderAbout() {
         </ul>
       </div>
       <footer class="contribution-card__footer">
-        <a href="${contrib.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${t('project.github') || 'GitHub'}</a>
+        <a href="${contrib.githubUrl}" class="btn btn--primary" target="_blank" rel="noopener">${contrib.title}</a>
       </footer>
     </article>
   `).join('');

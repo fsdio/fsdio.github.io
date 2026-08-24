@@ -801,7 +801,7 @@ ul {
 }
 
 .contribution-card__notable-list li {
-  padding: var(--space-xs) 0;
+  padding: var(--space-sm) var(--space-xs);
   border-bottom: 1px solid #eeeeee;
 }
 
