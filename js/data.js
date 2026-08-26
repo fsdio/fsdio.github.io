@@ -9,7 +9,7 @@ const DATA = {
       progress: 62,
       started: "August 2026"
     },
-    techStack: ["Java", "Spring Boot", "Jooby", "Svelte", "PostgreSQL", "REST", "SOAP", "LDAP", "Docker", "CI/CD", "Zimbra"],
+    techStack: ["Java", "Spring Boot", "Jooby", "Svelte", "PostgreSQL", "Oracle Database", "REST", "SOAP", "LDAP", "Docker/Podman", "CI/CD", "Zimbra", "Weblogic"],
     links: { githubUrl: "https://github.com/fsdio", linkedin: "https://www.linkedin.com/in/rahsun" },
     philosophy: "I don't want to just know how to use a framework. I want to understand why it works."
   },
@@ -132,40 +132,23 @@ const DATA = {
   ],
   personalRepos: [
     {
-      id: "personal-blog",
-      title: "Personal Blog",
-      description: "Static site generator built with SvelteKit for personal writing and knowledge sharing.",
-      technologies: ["SvelteKit", "TypeScript", "TailwindCSS", "MDsveX"],
-      githubUrl: "https://github.com/fsdio/personal-blog",
+      id: "grading-genius",
+      title: "Grading Genius Library",
+      description: "Library automatic detection functionNames, classNames, variableNames.",
+      technologies: ["JavaScript"],
+      githubUrl: "https://github.com/fsdio/grading-genius",
       status: "completed"
-    },
-    {
-      id: "utility-belt",
-      title: "Utility Belt",
-      description: "Collection of reusable utility functions and helpers for Java/Spring projects.",
-      technologies: ["Java", "Spring Boot", "Maven"],
-      githubUrl: "https://github.com/fsdio/utility-belt",
-      status: "in-progress"
-}
+    }
    ],
    openSourceContributions: [
     {
-      id: "spring-boot-contrib",
-      title: "spring-projects/spring-boot",
-      description: "Contributed to Spring Boot framework with bug fixes and improvements in transaction management and data access layers.",
-      technologies: ["Java", "Spring Boot", "Maven"],
-      githubUrl: "https://github.com/spring-projects/spring-boot",
-      contributionType: "Code Contributions",
-      notableContributions: ["Fixed transaction propagation issue in JPA repositories", "Improved Hibernate integration documentation"]
-    },
-    {
-      id: "eclipse-ee4j-jpa",
-      title: "eclipse-ee4j/jpa-api",
-      description: "Contributed to Jakarta Persistence API specification with clarifications on entity lifecycle callbacks.",
-      technologies: ["Java", "Jakarta Persistence"],
-      githubUrl: "https://github.com/eclipse-ee4j/jpa-api",
-      contributionType: "Documentation",
-      notableContributions: ["Added examples for @PreRemove lifecycle callback", "Clarified cascade type semantics in documentation"]
+      id: "opencode-notifier",
+      title: "mohak34/opencode-notifier",
+      description: "Contributed to plugin with bug fixes plays sounds and sends system notifications when permission is needed, generation completes, errors occur, or the question tool is invoked.",
+      technologies: ["TypeScript"],
+      githubUrl: "https://github.com/mohak34/opencode-notifier",
+      contributionType: "Bug Fix Contributions",
+      notableContributions: ["Fixed Bugs"]
     }
   ],
 };
