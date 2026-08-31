@@ -16,7 +16,7 @@ const DATA = {
   roadmap: {
     springBoot: [
       { category: "Spring Core", items: [
-        { id: "ioc", title: "IoC / Dependency Injection", status: "planned" },
+        { id: "ioc", title: "IoC / Dependency Injection", status: "inProgress" },
         { id: "app-context", title: "ApplicationContext", status: "planned" },
         { id: "bean-lifecycle", title: "Bean lifecycle", status: "planned" },
         { id: "component-scanning", title: "Component scanning", status: "planned" },
@@ -115,20 +115,39 @@ const DATA = {
     ]
   },
   projects: [
-    /**
-    {
-      id: "authentication-lab",
-      title: "Authentication Lab",
-      description: "Full-stack authentication system with JWT, role-based access, and Spring Security integration.",
-      technologies: ["Spring Boot", "Spring Security", "Svelte", "PostgreSQL"],
-      concepts: ["JWT", "Authentication", "Authorization", "Role management"],
-      githubUrl: "https://github.com/fsdio/authentication-lab",
-      status: "completed"
+  {
+      id: "spring-boot-lab",
+      title: "Spring Boot Lab",
+      description:
+        "Hands-on Spring Boot learning laboratory, built progressively from core concepts to production-oriented backend development.",
+      technologies: ["Java", "Spring Boot", "Maven"],
+      concepts: [
+        "Project Structure",
+        "Git Workflow",
+        "Spring Core",
+        "Spring Web",
+        "Data",
+        "Security",
+        "Integration",
+        "Resilience",
+        "Async",
+        "Testing",
+        "Observability",
+        "Deployment"
+      ],
+      githubUrl: "https://github.com/fsdio/spring-boot-lab",
+      status: "in-progress"
     }
-    **/
   ],
+
   learningLog: [
-    // { date: "2026-08-20", title: "Started Spring Boot Roadmap", description: "Created the initial Spring Boot learning environment and roadmap.", tags: ["springboot", "learning"] },
+    {
+      date: "2026-08-31",
+      title: "Initialized Spring Boot Lab",
+      description:
+        "Created a clean and reusable Spring Boot learning repository with a baseline main branch, documentation structure, and Git workflow for milestone-based learning.",
+      tags: ["springboot", "java", "git", "learning"]
+    }
   ],
   personalRepos: [
     {
