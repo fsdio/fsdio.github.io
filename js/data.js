@@ -16,7 +16,7 @@ const DATA = {
   roadmap: {
     springBoot: [
       { category: "Spring Core", items: [
-        { id: "ioc", title: "IoC / Dependency Injection", status: "inProgress" },
+        { id: "ioc", title: "IoC / Dependency Injection", status: "in-progress" },
         { id: "app-context", title: "ApplicationContext", status: "planned" },
         { id: "bean-lifecycle", title: "Bean lifecycle", status: "planned" },
         { id: "component-scanning", title: "Component scanning", status: "planned" },
