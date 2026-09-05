@@ -157,6 +157,14 @@ const DATA = {
       technologies: ["JavaScript"],
       githubUrl: "https://github.com/fsdio/grading-genius",
       status: "completed"
+    },
+    {
+      id: "mini-routing-ai",
+      title: "MiniRoutingAI",
+      description: "Lightweight Bun + TypeScript LLM gateway — OpenAI-compatible.",
+      technologies: ["TypeScript", "PowerShell"],
+      githubUrl: "https://github.com/fsdio/MiniRoutingAI",
+      status: "completed"
     }
    ],
    openSourceContributions: [
