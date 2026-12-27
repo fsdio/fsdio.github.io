@@ -1,80 +1,58 @@
-import DATA from '../data.js';
-import { t, renderRoadmapCategory } from '../components.js';
+import { mountPage } from '../app.js';
+import { renderRoadmapPage } from '../components.js';
 
-function renderRoadmap() {
-  const main = document.querySelector('main');
-  if (!main) return;
-  
-  const springBootHtml = DATA.roadmap.springBoot.map(cat => renderRoadmapCategory(cat)).join('');
-  const svelteHtml = DATA.roadmap.svelte.map(cat => renderRoadmapCategory(cat)).join('');
-  
-  main.innerHTML = `
-    <section class="hero hero--page">
-      <h1 class="hero__name">${t('roadmap.title')}</h1>
-      <p class="hero__description">${t('roadmap.subtitle') || 'My learning journey organized by technology.'}</p>
-    </section>
-    
-    <div class="roadmap-tabs" role="tablist" aria-label="${t('roadmap.title')} sections">
-      <button class="roadmap-tab roadmap-tab--active" role="tab" aria-selected="true" aria-controls="panel-springboot" id="tab-springboot" data-tab="springboot">${t('roadmap.springBoot')}</button>
-      <button class="roadmap-tab" role="tab" aria-selected="false" aria-controls="panel-svelte" id="tab-svelte" data-tab="svelte">${t('roadmap.svelte')}</button>
-    </div>
-    
-    <div class="roadmap-panels">
-      <div class="roadmap-panel roadmap-panel--active" role="tabpanel" id="panel-springboot" aria-labelledby="tab-springboot">
-        ${springBootHtml}
-      </div>
-      <div class="roadmap-panel" role="tabpanel" id="panel-svelte" aria-labelledby="tab-svelte" hidden>
-        ${svelteHtml}
-      </div>
-    </div>
-  `;
-  
-  bindTabEvents();
+const TABS = ['springboot', 'svelte'];
+let activeTab = TABS.includes(window.location.hash.replace('#', ''))
+  ? window.location.hash.replace('#', '')
+  : 'springboot';
+
+function activateTab(root, id, options = {}) {
+  if (!TABS.includes(id)) return;
+  activeTab = id;
+  const tabs = Array.from(root.querySelectorAll('.tab'));
+  const panels = Array.from(root.querySelectorAll('.tabpanel'));
+
+  tabs.forEach((tab) => {
+    const selected = tab.dataset.tab === id;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected && options.focus) tab.focus();
+  });
+
+  panels.forEach((panel) => {
+    panel.hidden = panel.dataset.panel !== id;
+  });
+
+  if (options.updateHash) {
+    try {
+      window.history.replaceState(null, '', `#${id}`);
+    } catch (error) {
+      /* file:// previews can refuse history updates */
+    }
+  }
 }
 
-function bindTabEvents() {
-  const tabs = document.querySelectorAll('.roadmap-tab');
-  const panels = document.querySelectorAll('.roadmap-panel');
-  
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const targetTab = tab.dataset.tab;
-      
-      tabs.forEach(t => {
-        t.classList.remove('roadmap-tab--active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      panels.forEach(p => {
-        p.classList.remove('roadmap-panel--active');
-        p.hidden = true;
-      });
-      
-      tab.classList.add('roadmap-tab--active');
-      tab.setAttribute('aria-selected', 'true');
-      
-      const targetPanel = document.getElementById(`panel-${targetTab}`);
-      if (targetPanel) {
-        targetPanel.classList.add('roadmap-panel--active');
-        targetPanel.hidden = false;
-      }
-    });
-    
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        const index = Array.from(tabs).indexOf(tab);
-        const nextIndex = e.key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
-        tabs[nextIndex].focus();
-        tabs[nextIndex].click();
-      }
+function setupTabs(root) {
+  const tabs = Array.from(root.querySelectorAll('.tab'));
+  if (!tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateTab(root, tab.dataset.tab));
+
+    tab.addEventListener('keydown', (event) => {
+      const index = tabs.indexOf(tab);
+      let next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      activateTab(root, tabs[next].dataset.tab, { focus: true });
     });
   });
+
+  activateTab(root, activeTab);
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', renderRoadmap);
-} else {
-  renderRoadmap();
-}
-
-window.addEventListener('langchange', renderRoadmap);
+mountPage(renderRoadmapPage, setupTabs);
