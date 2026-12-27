@@ -1,168 +1,280 @@
-# Portfolio Landing Page — Backend Developer
+# fsdioOS 98 — panduan maintainer
 
-## Tujuan
-Landing page satu halaman (single-page) portofolio personal sebagai backend developer, di-deploy ke GitHub Pages (`rahmat-sunjani.github.io`).
+Ringkasan teknis untuk siapa pun (manusia atau agen) yang akan mengubah situs ini. Dokumen ini menjelaskan **cara kerja** dan **batasan** proyek, bukan memasarkan hasilnya.
 
 ---
 
-## Struktur File
+## 1. Apa ini
+
+Portofolio pribadi Rahmat Sunjani yang dibungkus sebagai sistem operasi desktop klasik:
+
+- boot screen → desktop → jendela aplikasi → taskbar → shut down;
+- lima halaman: Home, Roadmap, Projects, Learning Log, About;
+- tiga tema: Windows 98, Mac OS Classic, Y2K Chrome;
+- dua bahasa antarmuka: Inggris dan Indonesia;
+- guestbook lokal, penghitung pengunjung dekoratif, dialog About OS, dialog shortcut.
+
+Isi tetap jujur: status roadmap hanya `completed`, `in-progress`, dan `planned`.
+
+---
+
+## 2. Batasan keras
+
+| Aturan | Konsekuensi |
+| --- | --- |
+| Tanpa framework | Jangan tambahkan React/Vue/Svelte/Tailwind/Bootstrap. |
+| Tanpa build step | Tidak ada bundler, transpiler, npm script, atau `package.json` di repo. |
+| Tanpa backend | Tidak ada API, database, autentikasi, atau server-side rendering. |
+| Tanpa gambar raster | Ikon, kontrol, dan favicon semuanya SVG buatan tangan. |
+| Tanpa dependensi runtime | Tidak ada CDN, ikon font, analytics, atau font eksternal. |
+| GitHub Pages | Semua tautan relatif; harus jalan di `https://fsdio.github.io/`. |
+| Status jujur | `completed` hanya kalau ada kode yang benar-benar berjalan. |
+
+Pengecualian aset biner: dua berkas font piksel berlisensi di `assets/fonts/`.
+
+---
+
+## 3. Struktur file
 
 ```
-/
-├── index.html          # Entry point — semantic HTML5
-├── assets/
-│   ├── images/
-│   │   ├── profile.webp       # Foto programmer (WebP)
-│   │   ├── profile.jpg        # Fallback JPEG
-│   │   └── exp-*.webp         # Foto pengalaman (WebP + lazy load)
-│   └── fonts/                 # (opsional) custom fonts
-├── css/
-│   └── style.css              # BEM + CSS Custom Properties
-└── js/
-    └── index.js               # Vanilla JS ES modules
+index.html / roadmap.html / projects.html / learning.html / about.html
+css/style.css
+js/data.js          konten + metadata OS
+js/i18n.js          en + id, termasuk seluruh label shell
+js/components.js    fungsi render murni -> string HTML
+js/shell.js         runtime desktop: window, menu, tema, dialog, guestbook
+js/app.js           bootstrap, deteksi halaman, bahasa, mount
+js/pages/*.js       mount tipis per halaman; roadmap mengatur tab + hash
+assets/fonts/       MS Sans Serif (woff2) + lisensi
+assets/images/      favicon.svg
+.github/workflows/deploy.yml
+```
+
+Setiap HTML memuat `css/style.css`, markup shell kosong (`#boot`, `.os > #desktop`, `#taskbar-slot`, `#shutdown-root`), lalu `js/app.js` dan `js/pages/<halaman>.js`. Jangan menaruh konten halaman langsung di HTML.
+
+---
+
+## 4. Alur render
+
+```
+HTML
+  └─ js/pages/<page>.js  →  app.mountPage(page, render)
+       └─ app.js          →  set bahasa, panggil renderer
+            ├─ components.js  →  renderHome / renderRoadmapPage / ...
+            ├─ data.js        →  sumber konten
+            ├─ i18n.js        →  t(key, vars)
+            └─ shell.js       →  window manager + taskbar + dialog + menu
+```
+
+Prinsip:
+
+1. `components.js` **tidak boleh** menyentuh DOM, event listener, atau state.
+2. `shell.js` memiliki state OS dan event delegation; jangan menaruh konten di sana.
+3. `app.js` mengatur halaman aktif dan bahasa.
+4. Render ulang halaman = ganti isi `#main`, lalu `refreshShell()`.
+
+State shell ada di satu objek: `page`, `lang`, `theme`, `crt`, `minimized`, `maximized`, `closed`, `geometry`, `openMenu`, `startOpen`, `dialog`, `booted`, `counter`.
+
+---
+
+## 5. Design system
+
+Token ada di `:root` (`css/style.css`):
+
+- `--font-ui`: MS Sans Serif → Tahoma → sans-serif (11px)
+- `--font-body`: Verdana (13px)
+- `--font-mono`: Lucida Console
+- `--face` `#c0c0c0`, `--face-light`, `--face-mid`, `--doc-bg` putih
+- `--bevel-out`, `--bevel-in`, `--bevel-field`, `--bevel-window` (empat inset shadow)
+- `--titlebar-bg`, `--select-bg`, `--link`, `--highlight`
+- `--taskbar-height`, `--titlebar-height`, `--z-*`
+
+Aturan:
+
+- Selalu pakai token, jangan hard-code warna di komponen.
+- Tombol aktif memakai `--bevel-in`; kontrol pasif `--bevel-out`.
+- Win98/Y2K bersudut kotak; tema Mac mengubah radius lewat token.
+- Ikon 16×16 SVG, `shape-rendering="crispEdges"` bila perlu.
+- Jangan menambah bayangan lembut modern; bayangan di sini keras dan 1–4px.
+
+Tema diterapkan sebagai `data-theme` pada `<html>`; CRT lewat `data-crt`.
+
+---
+
+## 6. Halaman dan data
+
+Semua konten di `js/data.js`:
+
+- `DATA.site` — brand, edition, version, build, updated, copyright, key storage, batas guestbook.
+- `DATA.desktopIcons` — ikon desktop (7).
+- `DATA.profile` — nama, peran, bio, fokus, misi, tautan.
+- `DATA.roadmap.springBoot` — 10 kategori, 71 topik; `DATA.roadmap.svelte` — 2 kategori.
+- `DATA.projects`, `DATA.personalRepos`, `DATA.openSourceContributions`.
+- `DATA.learningLog` — entri terbaru lebih dulu.
+
+Saat menambah konten:
+
+1. Tambahkan objek dengan `id` unik dan `status` yang benar.
+2. Jangan menulis HTML di `data.js`.
+3. Perbarui `DATA.site.build` dan `DATA.site.updated` bila perlu.
+4. Cek halaman About: statistik dihitung dari data, bukan diketik manual.
+
+---
+
+## 7. i18n
+
+`js/i18n.js` berisi dua pohon dengan bentuk identik: `en` dan `id`.
+
+- Namespace: `nav`, `lang`, `status`, `hero`, `marquee`, `mission`, `tech`, `recent`, `featured`, `roadmap`, `project`, `learning`, `about`, `footer`, `os`.
+- Gunakan `t('key', { count, page, theme, build })`.
+- Jangan menaruh HTML di string terjemahan.
+- Setiap key baru wajib ada di **kedua** bahasa pada commit yang sama.
+- Nama halaman di shell memakai `nav.<page>`; label status memakai `status.<status>`.
+- Konten yang ditulis di `data.js` tetap bahasa Inggris; hanya chrome/UI yang diterjemahkan.
+
+Pemeriksaan cepat:
+
+```bash
+node --check js/i18n.js
+# bandingkan jumlah key en vs id secara manual atau dengan skrip kecil
 ```
 
 ---
 
-## Konten Halaman (urutan)
+## 8. Perilaku shell
 
-1. **Hero / Intro** — Nama, title "Backend Developer", foto, tagline
-2. **Social Links** — LinkedIn, GitHub, Email (icon + text)
-3. **Bio Singkat** — Paragraf deskripsi diri
-4. **Skills** — Tech stack backend (icons/simbol, grup berdasarkan kategori)
-5. **Experience** — Timeline kartu: foto high-class, judul, deskripsi
-6. **Documents** — (opsional) link ke CV/portfolio PDF
-7. **Footer** — Copyright, back-to-top
+- **Window**: drag title bar, resize dari grip, minimize/maximize/close, reopen dari taskbar, ikon desktop, atau hint "Window closed".
+- **Menu**: File, Edit, View, Go, Help; mendukung panah atas/bawah, Escape, checkmark `menuitemradio`, dan fokus kembali.
+- **Start menu**: grup Programs/Documents/Settings, bahasa, tema, CRT, shut down; item halaman aktif ditandai.
+- **Dialog**: `role="dialog"`, `aria-modal`, focus trap, `inert` untuk latar, Escape menutup, fokus dikembalikan.
+- **Toast**: live region sopan untuk perubahan bahasa/tema/CRT/guestbook.
+- **Boot**: hanya sekali per tab (`sessionStorage['fsdio-boot']`), bisa dilewati klik/tap/tombol.
+- **Shutdown**: layar mati + restart/back to desktop.
+- **Shortcut**: `Alt+1…5`, `Alt+L`, `Alt+T`, `Alt+H`, `Alt+M`, `Alt+X`, `Escape`.
+- **Mobile**: jendela full-screen, kontrol maximize disembunyikan, ikon desktop muncul saat jendela di-minimize/ditutup.
 
----
+Storage (semua akses dibungkus try/catch):
 
-## Design System
+| Key | Media | Isi |
+| --- | --- | --- |
+| `fsdio-lang` | localStorage | `en` / `id` |
+| `fsdio-theme` | localStorage | `win98` / `mac` / `y2k` |
+| `fsdio-crt` | localStorage | `on` / `off` |
+| `fsdio-visitors` | localStorage | angka counter |
+| `fsdio-visited` | sessionStorage | penanda sesi |
+| `fsdio-guestbook` | localStorage | array entri |
+| `fsdio-boot` | sessionStorage | boot sudah dilihat |
 
-### Warna (CSS Custom Properties)
-- `--color-primary`
-- `--color-secondary`
-- `--color-bg`
-- `--color-surface`
-- `--color-text`
-- `--color-text-muted`
-- `--color-accent`
-
-### Tipografi (Compact)
-- Font: system-ui stack atau Inter (self-hosted)
-- Scale: modular scale (1.25 ratio), base `14px`
-- Line-height: body `1.5`, heading `1.2`, small `1.4`
-- Heading margin-bottom: `0.35em` (bukan default `0.67em`)
-
-### Spacing (Compact — Zero Waste)
-- Base unit: **4px** — dominan pakai `4px`, `8px`, `12px`, hindari `24px+` kecuali antar section
-- Container max-width: **720px** (tipikal landing page terlalu lebar)
-- Section padding: `32px 16px`, section margin-bottom: `24px`
-- Gap antar komponen: `8px`–`12px`, maksimal `16px`
-
-| Token | Value | Usage |
-|---|---|---|
-| `--space-xs` | 4px | Ikon, badge padding, dot |
-| `--space-sm` | 8px | Gap item, button padding |
-| `--space-md` | 12px | Card padding, section gap |
-| `--space-lg` | 16px | Section padding horizontal |
-| `--space-xl` | 24px | Margin antar section |
-
-> **Prinsip:** Setiap `px` harus berfungsi. Jika bisa pakai `8px`, jangan `16px`.
-
-### Komponen (Spacing Compact)
-- **Card** (Experience): `padding: 12px`, `gap: 8px`, `border-radius: 6px`
-- **Skill badges**: `padding: 4px 8px`, `gap: 4px`, `font-size: 0.8rem`
-- **Social links**: `gap: 8px`, icon `24px`, label `font-size: 0.85rem`
-- **Timeline**: line `2px`, dot `10px`, gap `8px`, item padding `8px 0`
-- **Back-to-top**: compact `36px` lingkaran, icon `16px`
-- **Nav**: `padding: 8px 16px`, hamburger icon `24px`
+Jangan menambah key baru tanpa alasan dan tanpa dokumentasi di README.
 
 ---
 
-## Responsive (Compact)
+## 9. Guestbook
 
-- **Mobile-first** — base styles untuk mobile, `min-width` breakpoints
-- Breakpoints: 480px, 768px, 1024px
-- Layout: Flexbox + CSS Grid
-- Nav: hamburger menu di mobile
-- **Spacing responsive:** mobile `padding: 0 12px`, tablet/desktop `padding: 0 16px`
-- Tidak boleh ada horizontal scroll atau overflow — setiap `px` terpakai
-
----
-
-## Performa & Optimasi Gambar
-
-### Format & Fallback
-- Foto profil: WebP + `<picture>` fallback JPEG
-- Foto experience: WebP, dikompres (quality 75-80%)
-- `loading="lazy"` pada semua gambar di bawah fold
-- `width` + `height` atribut untuk mencegah CLS (Cumulative Layout Shift)
-
-### Strategi Responsive Images
-- `srcset` untuk variasi ukuran (jika diperlukan)
+- Lokal per browser; tidak ada server.
+- Nama dan pesan wajib; pesan maksimal 280 karakter; maksimal 30 entri.
+- Validasi memberi `aria-invalid` pada field dan pesan lewat `role="alert"`.
+- Entri disimpan sebagai `{ name, message, date }`; tanggal diformat sesuai locale.
+- Jangan mengirim data ini ke mana pun.
 
 ---
 
-## Aksesibilitas
+## 10. Aksesibilitas
 
-- Semantic HTML: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`
-- Alt text deskriptif pada semua gambar
-- Skip-to-content link
-- Kontras warna cukup (WCAG AA minimum)
-- Fokus style visible untuk keyboard navigation
-- `role` dan `aria-label` sesuai kebutuhan
+Yang sudah ada dan harus dipertahankan:
 
----
+- skip link ke konten;
+- fokus terlihat (dotted) di kontrol;
+- dialog dengan focus trap + pengembalian fokus;
+- menu dengan role dan `aria-checked`;
+- `aria-current="page"` untuk halaman aktif;
+- form dengan label, `aria-describedby`, `aria-invalid`;
+- status memakai ikon + teks + warna;
+- `prefers-reduced-motion` mematikan marquee/animasi masuk;
+- fallback `<noscript>` dengan tautan penting.
 
-## SEO
-
-- `<title>` + `<meta description>` relevan
-- Open Graph tags (`og:title`, `og:description`, `og:image`, `og:url`)
-- Twitter Card tags
-- JSON-LD structured data (Person + profile URL)
-- Canonical URL
+Saat mengubah markup, jangan menghapus atribut ARIA atau membuat kontrol non-semantik.
 
 ---
 
-## JavaScript
+## 11. Responsif
 
-- Vanilla JS — tanpa framework/library eksternal
-- ES Modules (`type="module"`)
-- Fitur:
-  - Smooth scroll navigasi
-  - Scroll-triggered reveal animation
-  - Back-to-top button
-  - Hamburger menu toggle
+Breakpoint: **980px**, **860px**, **760px**, **420px**.
 
-## Animasi
+- 980: kolom dokumen mulai menumpuk.
+- 860: jendela menyempit, ikon 84px.
+- 760: jendela full-screen, jarak menu bar dirapatkan, taskbar diringkas, maximize disembunyikan.
+- 420: padding lebih rapat, badge dan footer menumpuk.
 
-- CSS `transition` untuk hover state, scroll reveal
-- `@keyframes` minimal untuk entrance animation
-- `prefers-reduced-motion` respect
+Uji minimal 390×844, 820×1180, 1024×768, dan 1440×900. Tidak boleh ada scroll horizontal.
 
 ---
 
-## Deployment
+## 12. Deployment
 
-- **Platform:** GitHub Pages (`rahmat-sunjani.github.io`) — user site
-- **Source:** `main` branch, root folder (Settings → Pages → Source)
-- **Trigger:** Push ke `main` langsung live — tidak perlu GitHub Actions
-- **CNAME:** (optional) custom domain via file `CNAME`
-
----
-
-## Code Quality
-
-- CSS: BEM naming convention
-- JS: Modular functions, reusable
-- README.md dokumentasi cara develop, struktur, dan kontribusi
-- Comments minimal — kode self-documenting
+- Host: GitHub Pages, branch `main`, root repo.
+- Workflow: `.github/workflows/deploy.yml` mengunggah seluruh repo saat push ke `main`.
+- Semua path relatif; jangan menambah konfigurasi base path.
+- Tidak ada environment variable, secret, atau server.
+- Setelah mengubah aset, cek halaman langsung di URL GitHub Pages.
 
 ---
 
-## Non-Goals (tetap fokus)
+## 13. Alur kerja yang disarankan
 
-- ❌ Tidak pakai framework JS (React/Vue/Angular)
-- ❌ Tidak pakai CSS framework (Tailwind/Bootstrap)
-- ❌ Tidak pakai build tool (Webpack/Vite) — HTML + CSS + JS vanilla sudah cukup
-- ❌ Tidak ada backend/server — murni static site
+1. Baca `js/data.js` dan `js/i18n.js` sebelum mengubah tampilan.
+2. Ubah konten di data, bukan di komponen.
+3. Ubah render di `components.js`; tambahkan interaksi di `shell.js`.
+4. Tambahkan key i18n di kedua bahasa.
+5. Perbarui `DATA.site.build`/`updated`.
+6. Uji kelima halaman, tiga tema, dua bahasa, guestbook, shortcut, dan mobile.
+7. Perbarui README/PROMPT bila arsitektur berubah.
+
+Perintah lokal:
+
+```bash
+python3 -m http.server 8000
+```
+
+Buka `http://localhost:8000/` (jangan `file://`).
+
+---
+
+## 14. Jebakan umum
+
+- **Jangan** menambah framework, bundler, atau `package.json`.
+- **Jangan** menambah gambar raster, ikon font, atau CDN.
+- **Jangan** memanggil `t()` untuk key yang hanya ada di satu bahasa.
+- **Jangan** menandai topik `completed` tanpa kode nyata.
+- **Jangan** menaruh konten di HTML halaman; HTML hanya shell.
+- **Jangan** memakai `innerHTML` dengan data pengguna tanpa `escapeHtml`.
+- **Jangan** menambah fungsi global bernama sama; `shell.js` modul ES dan nama duplikat menggagalkan seluruh skrip.
+- **Jangan** mengandalkan `localStorage` tanpa fallback; mode privat harus tetap bisa dipakai.
+- **Jangan** menghapus boot skip; tanpa itu setiap navigasi memutar ulang boot.
+- **Jangan** menambah gambar ke `assets/` tanpa memperbarui README dan alasan lisensi.
+
+---
+
+## 15. Atribusi dan lisensi
+
+- **98.css** — MIT, © 2020 Jordan Scales. Referensi visual/struktural; tidak dimuat saat runtime.
+- **Pixelated MS Sans Serif** — oleh “lou” (Fontstruct), **CC BY-SA 3.0**. Berkas lisensi ada di `assets/fonts/`; pertahankan atribusi.
+- **Ikon + favicon** — SVG buatan tangan Rahmat Sunjani.
+- **Kode dan konten** — © 1998–2026 Rahmat Sunjani.
+
+Lisensi font bersifat share-alike: jika font dipakai ulang, sertakan atribusi dan lisensinya.
+
+---
+
+## 16. Checklist sebelum push
+
+- [ ] `node --check` untuk setiap file JS yang diubah.
+- [ ] Lima halaman tanpa error konsol.
+- [ ] `en` dan `id` lengkap; tidak ada key mentah.
+- [ ] Tiga tema tetap terbaca dan sejajar.
+- [ ] 390 / 820 / 1440 px tanpa overflow horizontal.
+- [ ] Keyboard: skip link, menu, dialog, Start, tab roadmap, Escape.
+- [ ] Guestbook validasi, simpan, batas karakter, bertahan setelah reload.
+- [ ] Boot hanya sekali per tab; preferensi bertahan.
+- [ ] `DATA.site.build` dan `updated` diperbarui.
+- [ ] README/PROMPT masih sesuai kode.

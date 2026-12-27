@@ -1,30 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="win98" data-crt="off">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roadmap — Rahmat Sunjani</title>
-  <meta name="description" content="Learning roadmap for Spring Boot, Svelte, and enterprise backend engineering.">
+  <title>Roadmap — Rahmat Sunjani · fsdioOS 98</title>
+  <meta name="description" content="An honest learning roadmap for Spring Boot and Svelte, with every topic marked completed, in progress, or planned.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#008080">
   <link rel="canonical" href="https://fsdio.github.io/roadmap.html">
-  <meta property="og:title" content="Roadmap — Rahmat Sunjani">
-  <meta property="og:description" content="Learning roadmap for Spring Boot, Svelte, and enterprise backend engineering.">
+  <meta property="og:title" content="Roadmap — Rahmat Sunjani · fsdioOS 98">
+  <meta property="og:description" content="An honest learning roadmap for Spring Boot and Svelte, with every topic marked completed, in progress, or planned.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fsdio.github.io/roadmap.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Roadmap — Rahmat Sunjani · fsdioOS 98">
+  <meta name="twitter:description" content="An honest learning roadmap for Spring Boot and Svelte, with every topic marked completed, in progress, or planned.">
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        if (sessionStorage.getItem('fsdio-boot') === 'seen') root.dataset.boot = 'off';
+        var theme = localStorage.getItem('fsdio-theme');
+        if (theme === 'win98' || theme === 'mac' || theme === 'y2k') root.dataset.theme = theme;
+        if (localStorage.getItem('fsdio-crt') === 'on') root.dataset.crt = 'on';
+        if (localStorage.getItem('fsdio-lang') === 'id') {
+          root.lang = 'id';
+          root.dataset.lang = 'id';
+        }
+      } catch (error) { /* no storage, no problem */ }
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/ms_sans_serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ms_sans_serif_bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <noscript><style>#boot { display: none !important; }</style></noscript>
 </head>
-<body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  
-  <header class="header"></header>
-  
-  <main id="main"></main>
-  
-  <footer class="footer"></footer>
-  
-  <button class="back-to-top" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
-  
+<body data-page="roadmap">
+  <a href="#main" class="skip-link" data-i18n="os.a11y.skip">Skip to desktop content</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <div class="boot__logo">
+        <svg class="boot__flag" width="72" height="72" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M2 3l5-2v6H2z" fill="#ff3b30"/><path d="M8 1l6-2v8H8z" fill="#3ad900"/>
+          <path d="M2 9h5v6l-5-2z" fill="#00a8ff"/><path d="M8 9h6v8l-6-2z" fill="#ffcc00"/>
+          <path d="M2 3l5-2v6H2zM8 1l6-2v8H8zM2 9h5v6l-5-2zM8 9h6v8l-6-2z" fill="none" stroke="#000"/>
+        </svg>
+      </div>
+      <p class="boot__brand">fsdioOS <span>98</span></p>
+      <p class="boot__tagline">Personal Engineering Edition</p>
+      <div class="boot__bar"><span></span></div>
+      <p class="boot__line" data-i18n="os.boot.starting">Starting fsdioOS…</p>
+      <pre class="boot__bios">fsdioOS 98 [Build 2026.12.27]
+Memory Test: 65,536 KB OK
+Detecting devices: HTML, CSS, JavaScript</pre>
+      <p class="boot__hint" data-i18n="os.boot.hint">Press any key or tap to continue</p>
+    </div>
+  </div>
+
+  <div class="os">
+    <div class="desktop" id="desktop">
+      <nav class="desktop__icons" id="desktop-icons" aria-label="Desktop icons" data-i18n-aria="os.a11y.desktopIcons"></nav>
+      <div class="desktop__windows" id="desktop-windows"></div>
+      <div class="desktop__hint-layer" id="desktop-closed" hidden></div>
+      <div class="desktop__modal" id="modal-layer" hidden></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="desktop__watermark" aria-hidden="true">fsdioOS <span>98</span></div>
+      <div class="crt" aria-hidden="true"></div>
+    </div>
+    <aside class="taskbar-slot" id="taskbar-slot" aria-label="Taskbar" data-i18n-aria="os.a11y.taskbar"></aside>
+  </div>
+
+  <div id="shutdown-root"></div>
+
+  <noscript>
+    <div class="noscript">
+      <div class="noscript__panel">
+        <p class="noscript__brand">fsdioOS 98</p>
+        <h1>Rahmat Sunjani</h1>
+        <p><strong>Backend Engineer</strong> — Building things, understanding how they work.</p>
+        <p>This desktop is drawn with JavaScript. Enable JavaScript to use it, or find the work itself on GitHub and LinkedIn.</p>
+        <p><a href="https://github.com/fsdio">GitHub</a> · <a href="https://www.linkedin.com/in/rahsun">LinkedIn</a></p>
+        <ul class="noscript__links">
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="learning.html">Learning Log</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </noscript>
+
   <script type="module" src="js/app.js"></script>
   <script type="module" src="js/pages/roadmap.js"></script>
 </body>

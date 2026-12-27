@@ -1,4 +1,28 @@
 const DATA = {
+  site: {
+    name: "fsdioOS",
+    edition: "98",
+    version: "4.10.1998",
+    build: "2026.12.27",
+    updated: "2026-12-27",
+    copyright: "1998–2026",
+    sourceUrl: "https://github.com/fsdio/fsdio.github.io",
+    counterBase: 1337,
+    visitorKey: "fsdio-visitors",
+    visitFlagKey: "fsdio-visited",
+    guestbookKey: "fsdio-guestbook",
+    maxGuestbookEntries: 30,
+    maxGuestbookLength: 280
+  },
+  desktopIcons: [
+    { id: "home", labelKey: "nav.home", icon: "computer", href: "index.html" },
+    { id: "roadmap", labelKey: "nav.roadmap", icon: "map", href: "roadmap.html" },
+    { id: "projects", labelKey: "nav.projects", icon: "folder", href: "projects.html" },
+    { id: "learning", labelKey: "nav.learning", icon: "book", href: "learning.html" },
+    { id: "about", labelKey: "nav.about", icon: "idcard", href: "about.html" },
+    { id: "guestbook", labelKey: "os.guestbookLabel", icon: "note", action: "guestbook" },
+    { id: "readme", labelKey: "os.readme", icon: "doc", action: "about-os" }
+  ],
   profile: {
     name: "Rahmat Sunjani",
     role: "Backend Engineer",
